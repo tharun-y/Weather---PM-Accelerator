@@ -1,0 +1,207 @@
+{
+  "info": {
+    "name": "Weather App API",
+    "description": "Complete API collection for Weather App Backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Current Weather - City Name",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/weather/current?location=London",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "weather", "current"],
+          "query": [
+            {
+              "key": "location",
+              "value": "London"
+            }
+          ]
+        },
+        "description": "Fetch current weather for London"
+      }
+    },
+    {
+      "name": "2. Current Weather - GPS Coordinates",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/weather/current?location=40.7128,-74.0060",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "weather", "current"],
+          "query": [
+            {
+              "key": "location",
+              "value": "40.7128,-74.0060"
+            }
+          ]
+        },
+        "description": "Fetch current weather using GPS coordinates (New York)"
+      }
+    },
+    {
+      "name": "3. Create Weather Record",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"location\": \"Tokyo\",\n  \"startDate\": \"2026-12-09\",\n  \"endDate\": \"2026-12-11\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/weather",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "weather"]
+        },
+        "description": "Create a new weather forecast record. NOTE: Update dates to be within next 5 days!"
+      }
+    },
+    {
+      "name": "4. Get All Weather Records",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/weather",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "weather"]
+        },
+        "description": "Retrieve all saved weather records"
+      }
+    },
+    {
+      "name": "5. Get Weather Record by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/weather/:id",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "weather", ":id"],
+          "variable": [
+            {
+              "key": "id",
+              "value": "PASTE_RECORD_ID_HERE"
+            }
+          ]
+        },
+        "description": "Retrieve a single weather record. Replace :id with actual MongoDB ID."
+      }
+    },
+    {
+      "name": "6. Update Weather Record",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"location\": \"Osaka\",\n  \"startDate\": \"2026-12-10\",\n  \"endDate\": \"2026-12-12\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/weather/:id",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "weather", ":id"],
+          "variable": [
+            {
+              "key": "id",
+              "value": "PASTE_RECORD_ID_HERE"
+            }
+          ]
+        },
+        "description": "Update an existing weather record. Replace :id with actual MongoDB ID."
+      }
+    },
+    {
+      "name": "7. Delete Weather Record",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/weather/:id",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "weather", ":id"],
+          "variable": [
+            {
+              "key": "id",
+              "value": "PASTE_RECORD_ID_HERE"
+            }
+          ]
+        },
+        "description": "Delete a weather record. Replace :id with actual MongoDB ID."
+      }
+    },
+    {
+      "name": "8. Export CSV",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/export/csv",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "export", "csv"]
+        },
+        "description": "Download all weather records as CSV file"
+      }
+    },
+    {
+      "name": "9. Export JSON",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/export/json",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "export", "json"]
+        },
+        "description": "Download all weather records as JSON file"
+      }
+    },
+    {
+      "name": "10. Root Endpoint",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": [""]
+        },
+        "description": "Get API information and available endpoints"
+      }
+    }
+  ]
+}
